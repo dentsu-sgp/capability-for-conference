@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>dentsu Startup Growth Partners — Capability Summary 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1A45EC;
+    --blue-deep: #0A2BBE;
+    --blue-soft: #4F75FF;
+    --blue-pale: #EAF0FF;
+    --blue-tint: #F3F5FF;
+    --ink: #0A0E27;
+    --ink-soft: #2A2E47;
+    --gray: #5B6079;
+    --gray-soft: #9298AE;
+    --line: #E5E7EB;
+    --line-soft: #EFF1F6;
+    --bg: #FAFAFC;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nowrap { display: inline-block; }
+
+  /* ====================== NAV ====================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250, 250, 252, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: all .4s ease;
+  }
+  nav.scrolled { border-bottom-color: var(--line); }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-img {
+    width: 38px;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+  .nav-links { display: flex; gap: 28px; font-size: 13px; font-weight: 500; }
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    opacity: .6;
+    transition: opacity .25s;
+    position: relative;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 2px;
+    background: var(--blue);
+    transition: width .3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ====================== HERO ====================== */
+  .hero {
+    height: 100vh;
+    min-height: 720px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 80px;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  /* Gradient orbs (re-added per request) */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .45;
+    animation: orbFloat 18s ease-in-out infinite;
+    z-index: 1;
+  }
+  .hero-orb.o1 {
+    width: 500px; height: 500px;
+    background: var(--blue);
+    top: -150px; right: -100px;
+  }
+  .hero-orb.o2 {
+    width: 400px; height: 400px;
+    background: var(--blue-soft);
+    bottom: -100px; left: -80px;
+    animation-delay: -6s;
+  }
+  .hero-orb.o3 {
+    width: 350px; height: 350px;
+    background: #C7D2FF;
+    top: 40%; left: 40%;
+    animation-delay: -12s;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(60px, -40px) scale(1.1); }
+    66% { transform: translate(-40px, 60px) scale(.9); }
+  }
+
+  /* Floating cylinder objects — all rotated so round end faces upper-right */
+  .float-obj {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    z-index: 2;
+  }
+  .float-obj.fo1 {
+    width: 440px;
+    top: -120px;
+    left: -140px;
+    animation: floatA 16s ease-in-out infinite;
+  }
+  .float-obj.fo2 {
+    width: 620px;
+    bottom: -220px;
+    right: -160px;
+    animation: floatB 18s ease-in-out infinite;
+  }
+  .float-obj.fo3 {
+    width: 260px;
+    top: 22%;
+    right: 6%;
+    opacity: 0.55;
+    animation: floatC 14s ease-in-out infinite;
+  }
+  /* Round end faces upper-right (no extra rotation applied) */
+  @keyframes floatA {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-20px, -14px); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(25px, 12px); }
+  }
+  @keyframes floatC {
+    0%, 100% { transform: translate(0, 0); opacity: .55; }
+    50% { transform: translate(15px, -10px); opacity: .7; }
+  }
+
+  .hero-content { position: relative; z-index: 3; max-width: 1100px; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: var(--blue-pale);
+    border-radius: 999px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp .8s .2s forwards;
+  }
+  .hero-tag .dot {
+    width: 6px; height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .4; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 5.4vw, 80px);
+    font-weight: 900;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s .4s forwards;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(120deg, var(--blue) 0%, var(--blue-soft) 50%, var(--blue) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+  }
+  @keyframes shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--gray);
+    max-width: 640px;
+    margin-bottom: 0;
+    line-height: 1.85;
+    opacity: 0;
+    animation: fadeUp 1s .6s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: .3em;
+    color: var(--gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+    z-index: 4;
+  }
+  .scroll-cue::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--ink), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ====================== SECTIONS ====================== */
+  section {
+    padding: 130px 80px;
+    position: relative;
+  }
+  .section-head { max-width: 1100px; margin: 0 auto 70px; }
+  .section-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: var(--blue);
+    font-weight: 700;
+    letter-spacing: .2em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-num::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--blue);
+  }
+  .section-title {
+    font-size: clamp(30px, 3.6vw, 52px);
+    font-weight: 900;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    margin-bottom: 22px;
+  }
+  .section-title .hl {
+    background: linear-gradient(180deg, transparent 60%, rgba(26, 69, 236, 0.2) 60%);
+    padding: 0 4px;
+  }
+  .section-title .blue { color: var(--blue); }
+  .section-lead {
+    font-size: 16px;
+    color: var(--gray);
+    max-width: 720px;
+    line-height: 1.85;
+  }
+
+  /* Reveal animations */
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s, transform .9s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-1 { transition-delay: .08s; }
+  .reveal-2 { transition-delay: .16s; }
+  .reveal-3 { transition-delay: .24s; }
+  .reveal-4 { transition-delay: .32s; }
+
+  /* Reusable figure container for reference image swap-ins */
+  .figure-frame {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(10, 14, 39, 0.06);
+    border: 1px solid var(--line-soft);
+    overflow: hidden;
+    position: relative;
+  }
+  .figure-frame.tight { padding: 24px; }
+  .figure-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 1.2s ease;
+  }
+  .figure-frame:hover img { transform: scale(1.02); }
+
+  /* ====================== SOLUTIONS ====================== */
+  .solutions { background: var(--white); }
+
+  /* ====================== WHY ====================== */
+  .why {
+    background: linear-gradient(180deg, var(--blue-tint) 0%, var(--white) 100%);
+  }
+
+  /* ====================== FUTURE VALUE ====================== */
+  .roadmap { background: var(--white); }
+  .roadmap-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .col-head {
+    background: var(--ink);
+    color: var(--white);
+    padding: 14px 24px;
+    font-weight: 800;
+    font-size: 17px;
+    text-align: center;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+    margin-bottom: 28px;
+  }
+  .growth-figure {
+    background: linear-gradient(135deg, #F8F9FE, #EFF2FC);
+    border-radius: 20px;
+    padding: 28px;
+    overflow: hidden;
+  }
+  .growth-figure img { width: 100%; height: auto; display: block; }
+
+  .area-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .area-item {
+    padding: 18px 24px;
+    background: #F8F9FE;
+    border-radius: 14px;
+    transition: all .35s;
+    border-left: 4px solid var(--blue);
+  }
+  .area-item:hover {
+    background: var(--blue-pale);
+    transform: translateX(6px);
+  }
+  .area-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .area-marker {
+    width: 0; height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 9px solid var(--blue);
+  }
+  .area-title { font-weight: 800; font-size: 15px; }
+  .area-desc { font-size: 12px; color: var(--gray); padding-left: 21px; line-height: 1.6; }
+
+  /* ====================== PROCESS ====================== */
+  .process {
+    background: linear-gradient(180deg, #F8F9FE 0%, var(--white) 100%);
+  }
+  .timeline {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .phase {
+    background: var(--white);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(10, 14, 39, 0.06);
+    transition: transform .4s, box-shadow .4s;
+  }
+  .phase:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(26, 69, 236, 0.15);
+  }
+  .phase-head {
+    background: var(--blue);
+    color: var(--white);
+    padding: 22px 28px;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%);
+  }
+  .phase-duration {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: .15em;
+    opacity: .85;
+    margin-bottom: 6px;
+  }
+  .phase-name { font-size: 22px; font-weight: 900; }
+  .phase-body { padding: 28px; }
+  .phase-lead {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .phase-step {
+    margin-bottom: 16px;
+    padding-left: 16px;
+    border-left: 2px solid var(--blue-pale);
+    transition: border-color .25s;
+  }
+  .phase-step:hover { border-left-color: var(--blue); }
+  .phase-step-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .phase-step-desc { font-size: 12px; color: var(--gray); line-height: 1.65; }
+
+  /* ====================== MARKETING — RINGS ====================== */
+  .marketing { background: var(--white); }
+  .ring-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+  }
+  .ring-card { text-align: center; }
+  .ring-svg {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .ring-svg svg {
+    width: 100%; height: 100%;
+    transform: rotate(-90deg);
+  }
+  .ring-bg { fill: none; stroke: #EEF1F8; stroke-width: 16; }
+  .ring-fg {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-dasharray: 565;
+    stroke-dashoffset: 565;
+    transition: stroke-dashoffset 2s cubic-bezier(.2,.7,.2,1);
+  }
+  .ring-svg.visible .ring-fg { stroke-dashoffset: var(--end, 565); }
+  .ring-value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .ring-num::after {
+    content: '%';
+    font-size: 24px;
+    margin-left: 2px;
+  }
+  .ring-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    margin-bottom: 14px;
+  }
+  .ring-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .ring-desc b { color: var(--ink); font-weight: 700; }
+
+  /* ====================== ALLIANCE ====================== */
+  .alliance {
+    background: linear-gradient(180deg, var(--white) 0%, var(--blue-tint) 100%);
+  }
+
+  /* ====================== FINANCE ====================== */
+  .finance { background: var(--white); }
+  .finance-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: stretch;
+  }
+  .fund-card {
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(26, 69, 236, 0.18);
+    display: flex;
+    flex-direction: column;
+  }
+  .fund-img-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .fund-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 8s ease;
+  }
+  .fund-card:hover .fund-img-wrap img { transform: scale(1.05); }
+  .fund-tag-float {
+    position: absolute;
+    top: 22px; left: 22px;
+    padding: 8px 16px;
+    background: rgba(255,255,255,.92);
+    color: var(--blue);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    backdrop-filter: blur(10px);
+  }
+  .fund-body {
+    background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+    color: var(--white);
+    padding: 32px 36px;
+    flex: 1;
+  }
+  .fund-title {
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .fund-features {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .fund-feat {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .fund-feat-mark {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: rgba(255,255,255,.18);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .fund-feat-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .fund-feat-desc {
+    font-size: 12px;
+    opacity: .85;
+    line-height: 1.6;
+  }
+
+  .ipo-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ipo-title {
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+  .ipo-sub {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 30px;
+    line-height: 1.7;
+  }
+  .ipo-feat {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ipo-feat:last-child { border-bottom: 0; }
+  .ipo-icon-img {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    transition: transform .6s;
+  }
+  .ipo-feat:hover .ipo-icon-img { transform: rotate(360deg) scale(1.05); }
+  .ipo-feat-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .ipo-feat-desc { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+  /* ====================== HR ====================== */
+  .hr-section { background: linear-gradient(180deg, var(--white) 0%, var(--blue-tint) 100%); }
+  .hr-figure {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hr-figure img {
+    width: 100%; height: auto; display: block;
+    transition: transform 1s ease;
+  }
+  .hr-figure:hover img { transform: scale(1.03); }
+  .hr-callout {
+    position: absolute;
+    top: 32%; right: -20%;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 14px 40px rgba(10,14,39,.1);
+    max-width: 280px;
+    font-size: 13px;
+    line-height: 1.85;
+    z-index: 5;
+  }
+  .hr-callout::before {
+    content: '';
+    position: absolute;
+    top: 30%; left: -8px;
+    transform: rotate(45deg);
+    width: 16px; height: 16px;
+    background: var(--white);
+  }
+  .hr-callout b { color: var(--blue); }
+  .hr-callout .em {
+    background: var(--blue);
+    color: var(--white);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  /* ====================== NETWORK ====================== */
+  .network { background: var(--white); }
+  .network-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .ranking-card {
+    background: linear-gradient(180deg, #F8F9FE, var(--white));
+    border-radius: 24px;
+    padding: 32px 28px;
+    border: 1px solid var(--line);
+  }
+  .ranking-lead {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ranking-lead .blue { color: var(--blue); }
+  .ranking-title {
+    color: #1A8B5C;
+    font-size: 13px;
+    font-weight: 700;
+    padding-left: 12px;
+    border-left: 4px solid #1A8B5C;
+    margin-bottom: 22px;
+  }
+  /* New: single-column vertical ranking with size hierarchy */
+  .rank-list-v {
+    display: flex;
+    flex-direction: column;
+  }
+  .rank-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: all .25s;
+    margin-bottom: 8px;
+  }
+  .rank-row:hover { border-color: var(--blue); transform: translateX(4px); }
+  .rank-row.podium {
+    padding: 18px 22px;
+    box-shadow: 0 4px 14px rgba(10,14,39,0.04);
+  }
+  .rank-row.podium .r-num { font-size: 28px; }
+  .rank-row.podium .r-name { font-size: 18px; font-weight: 800; }
+  .rank-row.highlight {
+    background: var(--blue-pale);
+    border-color: var(--blue);
+  }
+  .rank-row.highlight .r-num { color: var(--blue); }
+  .rank-row.small {
+    padding: 9px 16px;
+    margin-bottom: 5px;
+  }
+  .rank-row.small .r-num { font-size: 15px; opacity: .7; }
+  .rank-row.small .r-name { font-size: 13px; color: var(--gray); font-weight: 600; }
+  .r-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: var(--blue);
+    width: 36px;
+    text-align: center;
+  }
+  .r-name { font-weight: 700; color: var(--ink); }
+
+  .rank-divider {
+    border: 0;
+    border-top: 1px dashed var(--line);
+    margin: 12px 0 10px;
+  }
+
+  .net-figure {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .net-figure img {
+    width: 100%; height: auto; display: block;
+    transition: transform 1s ease;
+  }
+  .net-figure:hover img { transform: scale(1.03); }
+
+  /* ====================== CLOSING ====================== */
+  .closing {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 50%, var(--blue-soft) 100%);
+    color: var(--white);
+    padding: 130px 80px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .closing::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(255,255,255,.2) 0%, transparent 60%);
+    filter: blur(40px);
+  }
+  .closing-float {
+    position: absolute;
+    pointer-events: none;
+    opacity: .2;
+    transform: rotate(180deg);
+  }
+  .closing-float.cf1 {
+    width: 480px;
+    bottom: -130px; left: -100px;
+  }
+  .closing-float.cf2 {
+    width: 360px;
+    top: -110px; right: -80px;
+  }
+  .closing h2 {
+    position: relative;
+    font-size: clamp(36px, 5.4vw, 80px);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 22px;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .closing p {
+    position: relative;
+    font-size: 16px;
+    color: rgba(255,255,255,.85);
+    max-width: 580px;
+    margin: 0 auto 56px;
+    line-height: 1.85;
+  }
+  .closing-footer {
+    position: relative;
+    border-top: 1px solid rgba(255,255,255,.18);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+  }
+
+  /* ====================== RESPONSIVE ====================== */
+  @media (max-width: 960px) {
+    section { padding: 80px 24px; }
+    .hero { padding: 0 24px; min-height: 600px; }
+    .roadmap-grid, .finance-grid, .network-grid { grid-template-columns: 1fr; gap: 40px; }
+    .timeline, .ring-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    nav { padding: 12px 20px; }
+    .hr-callout { right: auto; left: 50%; top: auto; bottom: -130px; transform: translateX(-50%); }
+    .hr-callout::before { left: 50%; top: -8px; transform: translateX(-50%) rotate(45deg); }
+    .float-obj.fo1 { width: 220px; }
+    .float-obj.fo2 { width: 300px; }
+    .float-obj.fo3 { display: none; }
+    .figure-frame { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <img class="logo-img" src="assets/logo.png" alt="SGP">
+    <span>Startup Growth Partners</span>
+  </div>
+  <div class="nav-links">
+    <a href="#solutions">Solutions</a>
+    <a href="#why">Why</a>
+    <a href="#process">Process</a>
+    <a href="#marketing">Marketing</a>
+    <a href="#finance">Finance</a>
+    <a href="#network">Network</a>
+  </div>
+</nav>
+
+<!-- ============= HERO ============= -->
+<section class="hero">
+  <!-- gradient orbs (restored) -->
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+
+  <!-- floating cylinder objects — round-end faces upper-right -->
+  <img class="float-obj fo1" src="assets/floating-object.png" alt="">
+  <img class="float-obj fo2" src="assets/floating-object.png" alt="">
+  <img class="float-obj fo3" src="assets/floating-object.png" alt="">
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      <span>CAPABILITY SUMMARY · 2026.07</span>
+    </div>
+    <h1>
+      未来への期待づくりから、<br>
+      <span class="accent">グロースまで</span>
+    </h1>
+    <p class="hero-sub">
+      電通 Startup Growth Partners は、事業戦略づくりを起点に、<br>
+      社会実装・グロースまで一気通貫で伴走する<br>
+      スタートアップ専門チームです。
+    </p>
+  </div>
+
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<!-- ============= SOLUTIONS ============= -->
+<section class="solutions" id="solutions">
+  <div class="section-head reveal">
+    <div class="section-num">01 / SOLUTIONS</div>
+    <h2 class="section-title">
+      電通は、<span class="hl">未来への期待</span>づくりを起点に、<br>
+      <span class="blue">社会実装/グロース</span>まで伴走します。
+    </h2>
+  </div>
+
+  <div class="figure-frame reveal">
+    <img src="assets/solutions-menu.png" alt="SGPのソリューション全体図">
+  </div>
+</section>
+
+<!-- ============= WHY ============= -->
+<section class="why" id="why">
+  <div class="section-head reveal">
+    <div class="section-num">02 / WHY</div>
+    <h2 class="section-title">
+      <span class="hl">未来への期待</span>は、<span class="nowrap">すべてのグロースの源泉</span>。
+    </h2>
+    <p class="section-lead">
+      <span class="nowrap">まだ見ぬ未来を創り出すスタートアップにとって、</span><span class="nowrap">実績と比較し、期待が生み出す価値は特に重要です。</span>
+    </p>
+  </div>
+
+  <div class="figure-frame reveal">
+    <img src="assets/why-future.png" alt="未来への期待が生むグロースの源泉">
+  </div>
+</section>
+
+<!-- ============= ROADMAP / NORTH STAR ============= -->
+<section class="roadmap" id="roadmap">
+  <div class="section-head reveal">
+    <div class="section-num">03 / FUTURE VALUE</div>
+    <h2 class="section-title">
+      聞き手がワクワクする<br>
+      <span class="blue">目指すべき北極星</span>を定める。
+    </h2>
+    <p class="section-lead">
+      <span class="nowrap">経営層の想い・事業の独自性・社会視点を踏まえ、</span><span class="nowrap">ゴールへのマイルストーン・成長ストーリーを設計します。</span>
+    </p>
+  </div>
+
+  <div class="roadmap-grid">
+    <div class="reveal reveal-1">
+      <div class="col-head">成長ストーリーの設計</div>
+      <div class="growth-figure">
+        <img src="assets/growth-story.png" alt="成長ストーリーと北極星">
+      </div>
+    </div>
+
+    <div class="reveal reveal-2">
+      <div class="col-head">エグゼキューション領域の支援</div>
+      <div class="area-list">
+        <div class="area-item">
+          <div class="area-head"><div class="area-marker"></div><div class="area-title">Product / Service</div></div>
+          <div class="area-desc">開発ロードマップ、ユーザー調査、UI/UX改善、グロースハック</div>
+        </div>
+        <div class="area-item">
+          <div class="area-head"><div class="area-marker"></div><div class="area-title">IR</div></div>
+          <div class="area-desc">調達デッキ / エクイティストーリー / IM資料 / IPO支援PR</div>
+        </div>
+        <div class="area-item">
+          <div class="area-head"><div class="area-marker"></div><div class="area-title">HR</div></div>
+          <div class="area-desc">Value / 採用デッキ / 採用サイト / 採用メッセージ開発</div>
+        </div>
+        <div class="area-item">
+          <div class="area-head"><div class="area-marker"></div><div class="area-title">Sales & Marketing</div></div>
+          <div class="area-desc">グロース戦略 / セールス活動 / 組織構築支援</div>
+        </div>
+        <div class="area-item">
+          <div class="area-head"><div class="area-marker"></div><div class="area-title">Alliance</div></div>
+          <div class="area-desc">大手企業とのアライアンス戦略構築 / 提案 / 実行支援</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PROCESS ============= -->
+<section class="process" id="process">
+  <div class="section-head reveal">
+    <div class="section-num">04 / PROCESS</div>
+    <h2 class="section-title">
+      3ヶ月で、価値を<span class="blue">物語</span>に変える。
+    </h2>
+    <p class="section-lead">
+      <span class="nowrap">情報棚卸し → セッション → 制作の3フェーズで、</span><span class="nowrap">貴社の本質的な価値をストーリーに昇華します。</span>
+    </p>
+  </div>
+
+  <div class="timeline">
+    <div class="phase reveal reveal-1">
+      <div class="phase-head">
+        <div class="phase-duration">PHASE 01 · 約1ヶ月</div>
+        <div class="phase-name">情報棚卸し</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-lead">現状のマテリアルのチェックと、情報の棚卸し・電通チームのインプット</div>
+        <div class="phase-step">
+          <div class="phase-step-title">構成チェック</div>
+          <div class="phase-step-desc">現在のマテリアルを元に、伝えるべきことの抜け漏れを評価</div>
+        </div>
+        <div class="phase-step">
+          <div class="phase-step-title">インプット会 / デプスインタビュー</div>
+          <div class="phase-step-desc">追記補足・企業価値の源泉となるポイントをヒアリング</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase reveal reveal-2">
+      <div class="phase-head">
+        <div class="phase-duration">PHASE 02 · 約1ヶ月</div>
+        <div class="phase-name">セッション</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-lead">経営陣 ↔ クリエイティブチームの対話を通じて、独自性やコンセプトを掴む</div>
+        <div class="phase-step">
+          <div class="phase-step-title">コンセプト開発セッション</div>
+          <div class="phase-step-desc">経営層とクリエイターが一堂に介し、社会的存在意義・強み・未来価値を抽出</div>
+        </div>
+        <div class="phase-step">
+          <div class="phase-step-title">コピー開発</div>
+          <div class="phase-step-desc">コーポレートミッションやビジョン等の言葉に落とし込む</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase reveal reveal-3">
+      <div class="phase-head">
+        <div class="phase-duration">PHASE 03 · 約1ヶ月</div>
+        <div class="phase-name">制作</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-lead">セッションでまとめた価値を、ストーリーやビジュアル表現に落とし込む</div>
+        <div class="phase-step">
+          <div class="phase-step-title">ストーリー構成</div>
+          <div class="phase-step-desc">個人投資家にも価値がわかりやすく伝わるストーリーを構築</div>
+        </div>
+        <div class="phase-step">
+          <div class="phase-step-title">ビジュアライジング</div>
+          <div class="phase-step-desc">調達/採用用デックや営業ツール、マーケティングマテリアルの制作</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= MARKETING — RINGS ============= -->
+<section class="marketing" id="marketing">
+  <div class="section-head reveal">
+    <div class="section-num">05 / MARKETING</div>
+    <h2 class="section-title">
+      マス・デジタルを横断する<br>
+      <span class="hl blue">圧倒的No.1のメディアシェア</span>と<br>
+      クリエイティブ。
+    </h2>
+  </div>
+
+  <div class="ring-grid">
+    <div class="ring-card reveal reveal-1">
+      <div class="ring-svg" data-target="51">
+        <svg viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90"/>
+          <circle class="ring-fg" cx="100" cy="100" r="90"/>
+        </svg>
+        <div class="ring-value">
+          <div class="ring-num" data-num="51"></div>
+        </div>
+      </div>
+      <div class="ring-name">Digital Media</div>
+      <div class="ring-desc">
+        電通デジタル、CARTA HOLDINGS、septeniとの連携を強め、売総構成比50%超がデジタル。<b>グループでデジタル広告取扱高、国内NO.1</b>。
+      </div>
+    </div>
+
+    <div class="ring-card reveal reveal-2">
+      <div class="ring-svg" data-target="34">
+        <svg viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90"/>
+          <circle class="ring-fg" cx="100" cy="100" r="90"/>
+        </svg>
+        <div class="ring-value">
+          <div class="ring-num" data-num="34"></div>
+        </div>
+      </div>
+      <div class="ring-name">TV Media</div>
+      <div class="ring-desc">
+        TVシェアは<b>2番手にダブルスコア</b>。仕入れ力・着地力・情報力。広告システム・データ投資額は<b>毎年数十億円規模</b>で実行。
+      </div>
+    </div>
+
+    <div class="ring-card reveal reveal-3">
+      <div class="ring-svg" data-target="50">
+        <svg viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90"/>
+          <circle class="ring-fg" cx="100" cy="100" r="90"/>
+        </svg>
+        <div class="ring-value">
+          <div class="ring-num" data-num="50"></div>
+        </div>
+      </div>
+      <div class="ring-name">Creative</div>
+      <div class="ring-desc">
+        カンヌ国際広告賞における国内シェア。国内 creator of the year は<b>30年間で28人が電通</b>。アジア広告賞 Agency of the year 受賞。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ALLIANCE ============= -->
+<section class="alliance" id="alliance">
+  <div class="section-head reveal">
+    <div class="section-num">06 / BUSINESS DEVELOPMENT</div>
+    <h2 class="section-title">
+      <span class="blue">6000社</span>を超える<span class="nowrap">電通G顧客ネットワーク</span>。
+    </h2>
+    <p class="section-lead">
+      <span class="nowrap">スタートアップ×大手企業の共創プロジェクトや、</span><span class="nowrap">toBプロダクトのセールス支援・ブラッシュアップをサポート。</span>
+    </p>
+  </div>
+
+  <div class="figure-frame reveal">
+    <img src="assets/biz-dev.png" alt="共創プロジェクトとGTM支援">
+  </div>
+</section>
+
+<!-- ============= FINANCE ============= -->
+<section class="finance" id="finance">
+  <div class="section-head reveal">
+    <div class="section-num">07 / FINANCE</div>
+    <h2 class="section-title">
+      投資 × グロース 一体型の<br>
+      <span class="blue">SGPファンド</span>が誕生。
+    </h2>
+  </div>
+
+  <div class="finance-grid">
+    <div class="fund-card reveal reveal-1">
+      <div class="fund-img-wrap">
+        <img src="assets/sgp-fund.png" alt="SGP FUND">
+        <div class="fund-tag-float">SGP FUND</div>
+      </div>
+      <div class="fund-body">
+        <div class="fund-title">投資 × グロース<br>一体型支援のVC</div>
+        <div class="fund-features">
+          <div class="fund-feat">
+            <div class="fund-feat-mark">01</div>
+            <div>
+              <div class="fund-feat-title">豊富な投資知見</div>
+              <div class="fund-feat-desc">2015年設立の電通グループCVC。投資先にfolio, KAKEHASHI, voicy 等。</div>
+            </div>
+          </div>
+          <div class="fund-feat">
+            <div class="fund-feat-mark">02</div>
+            <div>
+              <div class="fund-feat-title">徹底したグロース伴走</div>
+              <div class="fund-feat-desc">電通内の様々なアセットと連携し、バリューアップ/グロース支援を実施。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ipo-block reveal reveal-2">
+      <div class="ipo-title">IPOに向けた<br>ストーリー設計 / マテリアル制作支援</div>
+      <div class="ipo-sub">本来の価値や強みが、印象に残るかたちで伝わるように。</div>
+
+      <div class="ipo-feat">
+        <img class="ipo-icon-img" src="assets/icon-dna.png" alt="">
+        <div>
+          <div class="ipo-feat-title">独自性の抽出とコンセプト開発</div>
+          <div class="ipo-feat-desc">フィールドワークやクリエイティブセッションを通して、経営陣が考える本来の価値を抽出・整理・表現。</div>
+        </div>
+      </div>
+      <div class="ipo-feat">
+        <img class="ipo-icon-img" src="assets/icon-story.png" alt="">
+        <div>
+          <div class="ipo-feat-title">誰もが理解しやすいストーリー構成</div>
+          <div class="ipo-feat-desc">機関投資家だけでなく個人投資家からみても、発見・納得・わかりやすいストーリーを社会視点から紡ぐ。</div>
+        </div>
+      </div>
+      <div class="ipo-feat">
+        <img class="ipo-icon-img" src="assets/icon-design.png" alt="">
+        <div>
+          <div class="ipo-feat-title">コンセプトに基づくデザイン</div>
+          <div class="ipo-feat-desc">単純な資料のお化粧ではなく、コンセプトに基づいたデザインを開発し、価値や強みが印象に残るよう高める。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= HR ============= -->
+<section class="hr-section" id="hr">
+  <div class="section-head reveal">
+    <div class="section-num">08 / HR</div>
+    <h2 class="section-title">
+      「自社と求職者の接点」を整理し、<br>
+      <span class="blue nowrap">ユニークな採用メッセージ</span>を開発。
+    </h2>
+    <p class="section-lead">調達後の採用リリースや、インナーブランディングのご相談も。</p>
+  </div>
+
+  <div class="hr-figure reveal">
+    <img src="assets/hr-3c.png" alt="採用ブランディングの3C">
+    <div class="hr-callout">
+      ①<b>自社ならでは</b>で<br>
+      ②<b>他社がやっていない</b>、<br>
+      ③<span class="em">顧客に寄り添った採用ブランド</span>を開発
+    </div>
+  </div>
+</section>
+
+<!-- ============= NETWORK ============= -->
+<section class="network" id="network">
+  <div class="section-head reveal">
+    <div class="section-num">09 / NETWORK</div>
+    <h2 class="section-title">
+      電通グループ、および、<br>
+      スタートアップ業界で培ってきた、<br>
+      <span class="blue">独自のネットワーク</span>でご支援します。
+    </h2>
+  </div>
+
+  <div class="network-grid">
+    <div class="ranking-card reveal reveal-1">
+      <div class="ranking-lead">
+        経団連スタートアップ・フレンドリー・スコアリングで、<br>
+        電通グループは<span class="blue">3年連続2位</span>を獲得。
+      </div>
+      <div class="ranking-title">第3回のトップ10社</div>
+      <div class="rank-list-v">
+        <div class="rank-row podium"><span class="r-num">1</span><span class="r-name">KDDI</span></div>
+        <div class="rank-row podium highlight"><span class="r-num">2</span><span class="r-name">電通グループ</span></div>
+        <div class="rank-row podium"><span class="r-num">3</span><span class="r-name">BIPROGY</span></div>
+        <hr class="rank-divider">
+        <div class="rank-row small"><span class="r-num">4</span><span class="r-name">三菱地所</span></div>
+        <div class="rank-row small"><span class="r-num">5</span><span class="r-name">DeNA</span></div>
+        <div class="rank-row small"><span class="r-num">6</span><span class="r-name">日立製作所</span></div>
+        <div class="rank-row small"><span class="r-num">7</span><span class="r-name">三菱UFJ FG</span></div>
+        <div class="rank-row small"><span class="r-num">8</span><span class="r-name">NTT</span></div>
+        <div class="rank-row small"><span class="r-num">9</span><span class="r-name">NEC</span></div>
+        <div class="rank-row small"><span class="r-num">10</span><span class="r-name">TOPPAN HD</span></div>
+      </div>
+    </div>
+
+    <div class="net-figure reveal reveal-2">
+      <img src="assets/network-diagram.png" alt="電通グループのパートナーネットワーク">
+    </div>
+  </div>
+</section>
+
+<!-- ============= CLOSING ============= -->
+<section class="closing">
+  <img class="closing-float cf1" src="assets/floating-object.png" alt="">
+  <img class="closing-float cf2" src="assets/floating-object.png" alt="">
+  <h2>未来への期待を、<br>グロースに変える。</h2>
+  <p>dentsu Startup Growth Partners は、あなたの北極星を共に描き、社会実装まで伴走します。</p>
+
+  <div class="closing-footer">
+    <div>dentsu Startup Growth Partners</div>
+    <div>©dentsu inc. &nbsp; · &nbsp; Capability Summary 2026.07</div>
+  </div>
+</section>
+
+<script>
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .ring-svg').forEach(el => io.observe(el));
+
+  const ringObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const wrap = entry.target;
+      const ring = wrap.querySelector('.ring-fg');
+      const numEl = wrap.querySelector('.ring-num');
+      const target = parseInt(wrap.dataset.target, 10);
+      const circumference = 2 * Math.PI * 90;
+      const offset = circumference - (target / 100) * circumference;
+      ring.style.setProperty('--end', offset);
+
+      let current = 0;
+      const duration = 1800;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        current = Math.round(target * eased);
+        numEl.textContent = current;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      ringObs.unobserve(wrap);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.ring-svg').forEach(el => ringObs.observe(el));
+
+  // Subtle parallax on hero floating objects + orbs
+  const fObjs = document.querySelectorAll('.float-obj');
+  const orbs = document.querySelectorAll('.hero-orb');
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5);
+    const y = (e.clientY / window.innerHeight - 0.5);
+    fObjs.forEach((obj, i) => {
+      const k = (i + 1) * 8;
+      obj.style.translate = `${x * k}px ${y * k}px`;
+    });
+    orbs.forEach((o, i) => {
+      const k = (i + 1) * 14;
+      o.style.translate = `${x * k}px ${y * k}px`;
+    });
+  });
+</script>
+
+</body>
+</html>
